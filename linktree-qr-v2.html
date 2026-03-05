@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+  ✏️  CẤU HÌNH — CHỈ SỬA PHẦN NÀY
+  ============================================================
+  Hướng dẫn:
+  - Sửa profile: tên, tagline, avatar (URL ảnh hoặc để "" dùng initials)
+  - Mỗi group có label và danh sách items
+  - Mỗi item gồm: icon, title, desc, url, qr (URL ảnh QR của bạn)
+  - Thêm/xóa item hoặc group tùy ý
+  ============================================================ -->
+<script id="config" type="application/json">
+{
+  "profile": {
+    "name": "Your Brand",
+    "initials": "YB",
+    "avatar": "",
+    "tagline": "AI Creator · E-commerce Builder · POD Specialist\nBuilding systems that scale."
+  },
+  "groups": [
+    {
+      "label": "Stores",
+      "items": [
+        {
+          "icon": "🛍️",
+          "title": "Etsy Store",
+          "desc": "Handpicked Print-on-Demand designs",
+          "url": "https://etsy.com",
+          "qr": "qr/etsy-qr.png"
+        },
+        {
+          "icon": "📦",
+          "title": "eBay Shop",
+          "desc": "Marketplace listings & deals",
+          "url": "https://ebay.com",
+          "qr": "qr/ebay-qr.png"
+        }
+      ]
+    },
+    {
+      "label": "Work",
+      "items": [
+        {
+          "icon": "💼",
+          "title": "Portfolio",
+          "desc": "Projects, case studies & builds",
+          "url": "https://yourportfolio.com",
+          "qr": "qr/portfolio-qr.png"
+        },
+        {
+          "icon": "🔗",
+          "title": "LinkedIn",
+          "desc": "Professional network & updates",
+          "url": "https://linkedin.com",
+          "qr": "qr/linkedin-qr.png"
+        }
+      ]
+    },
+    {
+      "label": "Connect",
+      "items": [
+        {
+          "icon": "✉️",
+          "title": "Email Me",
+          "desc": "hello@yourbrand.com",
+          "url": "mailto:hello@yourbrand.com",
+          "qr": "qr/email-qr.png"
+        }
+      ]
+    }
+  ],
+  "footer": "© 2026 Your Brand · All rights reserved"
+}
+</script>
+<!-- ============================================================
+  🚫 KHÔNG SỬA BÊN DƯỚI NÀY (trừ khi muốn thay đổi design)
+  ============================================================ -->
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a23;
+    --border: #252a38;
+    --accent: #c8a96e;
+    --accent-dim: rgba(200,169,110,0.12);
+    --text-primary: #f0ece4;
+    --text-secondary: #7a8099;
+    --radius: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px 80px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,169,110,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(100,120,200,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 44px;
+    text-align: center;
+    opacity: 0;
+    animation: fade-in 0.6s 0.05s forwards;
+  }
+
+  .avatar-wrap { position: relative; width: 88px; height: 88px; }
+
+  .avatar, .avatar-initials {
+    width: 88px; height: 88px; border-radius: 50%;
+  }
+
+  .avatar { object-fit: cover; border: 2px solid var(--border); }
+
+  .avatar-initials {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--accent); letter-spacing: 2px;
+  }
+
+  .avatar-ring {
+    position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid rgba(200,169,110,0.3);
+    animation: ring-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes ring-pulse {
+    0%,100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+  }
+
+  .profile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; letter-spacing: 0.5px;
+  }
+
+  .divider {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 6px auto 0;
+  }
+
+  .profile-tag {
+    font-size: 13px; font-weight: 300;
+    color: var(--text-secondary); line-height: 1.7;
+    max-width: 300px; white-space: pre-line;
+  }
+
+  .links-group { margin-bottom: 28px; }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 8px; padding-left: 2px;
+  }
+
+  .links { display: flex; flex-direction: column; gap: 12px; }
+
+  .link-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: slide-up 0.5s forwards;
+  }
+
+  .link-item:hover { border-color: rgba(200,169,110,0.4); transform: translateY(-1px); }
+  .link-item.active { border-color: var(--accent); transform: translateY(-1px); }
+
+  .link-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; cursor: pointer; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .link-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; transition: background 0.25s;
+  }
+
+  .link-item.active .link-icon { background: rgba(200,169,110,0.2); }
+
+  .link-info { flex: 1; min-width: 0; }
+
+  .link-title {
+    font-size: 15px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .link-desc { font-size: 12px; font-weight: 300; color: var(--text-secondary); margin-top: 2px; }
+
+  .link-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .btn-visit {
+    display: flex; align-items: center; gap: 5px;
+    padding: 7px 13px; border-radius: 8px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-secondary); font-size: 12px;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .btn-visit:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+  .btn-qr {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, color 0.2s, background 0.2s; font-size: 16px;
+  }
+
+  .btn-qr:hover, .link-item.active .btn-qr {
+    border-color: var(--accent); color: var(--accent); background: var(--accent-dim);
+  }
+
+  .qr-panel { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .qr-panel.open { max-height: 320px; }
+
+  .qr-inner {
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.015);
+  }
+
+  .qr-label { font-size: 11px; font-weight: 400; color: var(--text-secondary); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .qr-frame {
+    width: 160px; height: 160px; border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff; padding: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .qr-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+
+  .qr-hint { font-size: 11px; color: var(--text-secondary); font-weight: 300; }
+
+  .footer { margin-top: 48px; text-align: center; font-size: 11px; color: rgba(122,128,153,0.5); letter-spacing: 0.5px; }
+
+  @keyframes slide-up { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fade-in { to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+
+<script>
+(function () {
+  // ── Read config ──
+  const config = JSON.parse(document.getElementById('config').textContent);
+  const { profile, groups, footer } = config;
+  const app = document.getElementById('app');
+
+  // ── Profile ──
+  const avatarHTML = profile.avatar
+    ? `<img class="avatar" src="${profile.avatar}" alt="${profile.name}">`
+    : `<div class="avatar-initials">${profile.initials || '?'}</div>`;
+
+  app.innerHTML = `
+    <div class="profile">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        ${avatarHTML}
+      </div>
+      <div>
+        <div class="profile-name">${profile.name}</div>
+        <div class="divider"></div>
+      </div>
+      <div class="profile-tag">${profile.tagline}</div>
+    </div>
+    <div id="groups"></div>
+    <div class="footer">${footer}</div>
+  `;
+
+  // ── Groups & Items ──
+  const groupsEl = document.getElementById('groups');
+  let itemIndex = 0;
+
+  groups.forEach(group => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'links-group';
+    groupEl.innerHTML = `<div class="section-label">${group.label}</div><div class="links"></div>`;
+    const linksEl = groupEl.querySelector('.links');
+
+    group.items.forEach(item => {
+      const delay = 0.05 + itemIndex * 0.07;
+      const el = document.createElement('div');
+      el.className = 'link-item';
+      el.style.animationDelay = `${delay}s`;
+      el.dataset.qr = item.qr;
+
+      el.innerHTML = `
+        <div class="link-header">
+          <div class="link-icon">${item.icon}</div>
+          <div class="link-info">
+            <div class="link-title">${item.title}</div>
+            <div class="link-desc">${item.desc}</div>
+          </div>
+          <div class="link-actions">
+            <a class="btn-visit" href="${item.url}" target="_blank">Visit ↗</a>
+            <button class="btn-qr" title="Show QR">⊞</button>
+          </div>
+        </div>
+        <div class="qr-panel">
+          <div class="qr-inner">
+            <div class="qr-label">Scan to open</div>
+            <div class="qr-frame"><img src="" alt="QR Code" loading="lazy"></div>
+            <div class="qr-hint">Point your camera at the code</div>
+          </div>
+        </div>
+      `;
+
+      // Toggle QR — click header but not Visit button
+      el.querySelector('.link-header').addEventListener('click', function (e) {
+        if (e.target.closest('.btn-visit')) return;
+        toggleQR(el);
+      });
+
+      linksEl.appendChild(el);
+      itemIndex++;
+    });
+
+    groupsEl.appendChild(groupEl);
+  });
+
+  // ── Toggle QR ──
+  function toggleQR(item) {
+    const panel = item.querySelector('.qr-panel');
+    const img = panel.querySelector('img');
+    const isOpen = panel.classList.contains('open');
+
+    document.querySelectorAll('.link-item').forEach(el => {
+      el.classList.remove('active');
+      el.querySelector('.qr-panel').classList.remove('open');
+    });
+
+    if (!isOpen) {
+      item.classList.add('active');
+      panel.classList.add('open');
+      if (!img.getAttribute('data-loaded')) {
+        img.src = item.dataset.qr;
+        img.setAttribute('data-loaded', '1');
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
